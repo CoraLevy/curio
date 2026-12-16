@@ -244,9 +244,24 @@ def score_all(items: list[dict], interests: dict, weights: dict, seed: int | Non
     return sorted(items, key=lambda x: -x["score"])
 
 
+def age_days(item: dict, today: date) -> int:
+    try:
+        return (today - datetime.fromisoformat(item["published"]).date()).days
+    except ValueError:
+        return 9999
+
+
 def diversify(items: list[dict], limits: dict, weights: dict) -> list[dict]:
-    """Greedy pick with a similarity penalty and hard caps on topic and source."""
+    """Greedy pick with a similarity penalty and hard caps on topic, source and age.
+
+    Age is a hard gate, not a score term. A channel that stopped uploading still
+    serves its last fifteen videos, and a 2021 video with a high quality score
+    outranks a fresh one on every other term — the weight on freshness cannot
+    fix that, only a cutoff can.
+    """
     per_day = limits["per_day"]
+    today = date.today()
+    max_age = limits.get("max_age_days")
     cap_topic = math.floor(per_day * limits["max_share_per_topic"])
     picked: list[dict] = []
     topic_count: dict[str, int] = {}
@@ -255,6 +270,8 @@ def diversify(items: list[dict], limits: dict, weights: dict) -> list[dict]:
         if len(picked) >= per_day:
             break
         if it["quality"] < limits["min_quality"]:
+            continue
+        if max_age and age_days(it, today) > max_age:
             continue
         if topic_count.get(it["topic"], 0) >= cap_topic:
             continue

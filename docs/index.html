@@ -195,6 +195,7 @@ function rankFeed(){
   for(const it of scored){
     if(picked.length >= lim.per_day) break;
     if(it.quality < lim.min_quality) continue;
+    if(lim.max_age_days && (Date.now()-Date.parse(it.published))/864e5 > lim.max_age_days) continue;
     if((tCount[it.topic]||0) >= capTopic) continue;
     if((sCount[it.source_id]||0) >= lim.max_per_source) continue;
     const t = new Set(it.tokens||[]);

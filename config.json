@@ -170,7 +170,8 @@
     "per_day": 40,
     "max_share_per_topic": 0.4,
     "max_per_source": 2,
-    "min_quality": 0.3
+    "min_quality": 0.3,
+    "max_age_days": 120
   },
   "sources": {
     "arxiv": [
