@@ -1,0 +1,219 @@
+{
+  "topics": {
+    "llm": {
+      "name": "LLMs ואייג׳נטים",
+      "keywords": [
+        "llm",
+        "language model",
+        "agent",
+        "transformer",
+        "attention",
+        "fine-tun",
+        "inference",
+        "prompt",
+        "reasoning",
+        "tool use",
+        "benchmark",
+        "eval"
+      ]
+    },
+    "rag": {
+      "name": "RAG ואחזור",
+      "keywords": [
+        "retrieval",
+        "rag",
+        "embedding",
+        "rerank",
+        "reranking",
+        "vector search",
+        "chunk",
+        "grounding",
+        "citation",
+        "index"
+      ]
+    },
+    "mm": {
+      "name": "מולטימודאליות",
+      "keywords": [
+        "multimodal",
+        "vision language",
+        "vlm",
+        "ocr",
+        "invoice",
+        "document understanding",
+        "document ai",
+        "scanned",
+        "video understanding",
+        "speech"
+      ]
+    },
+    "math": {
+      "name": "מתמטיקה וסטטיסטיקה",
+      "keywords": [
+        "probability",
+        "statistic",
+        "bayesian",
+        "linear algebra",
+        "proof",
+        "theorem",
+        "geometry",
+        "calculus",
+        "topology",
+        "inference method"
+      ]
+    },
+    "sci": {
+      "name": "מדעי הטבע",
+      "keywords": [
+        "physics",
+        "quantum",
+        "biology",
+        "chemistry",
+        "climate",
+        "astronomy",
+        "genome",
+        "evolution",
+        "energy",
+        "materials"
+      ]
+    },
+    "brain": {
+      "name": "מדע המוח והלמידה",
+      "keywords": [
+        "memory",
+        "retrieval practice",
+        "spacing",
+        "spaced",
+        "forgetting",
+        "neuroscience",
+        "cognition",
+        "attention span",
+        "habit",
+        "learning science",
+        "recall"
+      ]
+    },
+    "bias": {
+      "name": "הטיות והחלטות",
+      "keywords": [
+        "bias",
+        "anchor",
+        "anchoring",
+        "heuristic",
+        "cognitive",
+        "framing",
+        "sunk cost",
+        "decision making",
+        "judgment",
+        "fallacy",
+        "overconfidence",
+        "debias"
+      ]
+    },
+    "econ": {
+      "name": "כלכלה ושווקים",
+      "keywords": [
+        "economic",
+        "market",
+        "inflation",
+        "incentive",
+        "goodhart",
+        "game theory",
+        "pricing",
+        "auction",
+        "forecast",
+        "trade",
+        "labor market"
+      ]
+    },
+    "prod": {
+      "name": "מוצר ועסקים",
+      "keywords": [
+        "product",
+        "growth",
+        "retention",
+        "onboarding",
+        "startup",
+        "churn",
+        "business model",
+        "pricing strategy",
+        "go to market"
+      ]
+    },
+    "pol": {
+      "name": "פוליטיקה ומדיניות",
+      "keywords": [
+        "policy",
+        "regulation",
+        "election",
+        "government",
+        "legislation",
+        "geopolitic",
+        "democracy",
+        "governance",
+        "sanctions",
+        "diplomacy",
+        "court",
+        "constitution"
+      ]
+    }
+  },
+  "weights": {
+    "affinity": 0.35,
+    "quality": 0.25,
+    "freshness": 0.12,
+    "length": 0.13,
+    "similarity": 0.15,
+    "noise": 0.15
+  },
+  "limits": {
+    "per_day": 40,
+    "max_share_per_topic": 0.4,
+    "max_per_source": 2,
+    "min_quality": 0.3
+  },
+  "sources": {
+    "arxiv": [
+      "cs.CL",
+      "cs.AI",
+      "cs.IR",
+      "stat.ML",
+      "q-bio.NC",
+      "econ.GN",
+      "math.HO"
+    ],
+    "rss": [
+      "https://www.quantamagazine.org/feed/",
+      "https://simonwillison.net/atom/everything/",
+      "https://www.lesswrong.com/feed.xml",
+      "https://astralcodexten.substack.com/feed",
+      "https://ourworldindata.org/feed",
+      "https://www.lawfaremedia.org/feeds/articles",
+      "https://hir.harvard.edu/rss/",
+      "https://www.codastory.com/tag/foreign-policy/feed/"
+    ],
+    "youtube": [
+      "https://www.youtube.com/@3blue1brown",
+      "https://www.youtube.com/@veritasium",
+      "https://www.youtube.com/@TwoMinutePapers",
+      "https://www.youtube.com/@YannicKilcher",
+      "https://www.youtube.com/@Computerphile",
+      "https://www.youtube.com/@statquest",
+      "https://www.youtube.com/@MinutePhysics",
+      "https://www.youtube.com/@SciShow"
+    ],
+    "detect_shorts": true,
+    "rss_candidates": [
+      "https://www.foreignaffairs.com/rss.xml",
+      "https://theconversation.com/articles.atom",
+      "https://feeds.feedburner.com/oreilly/radar"
+    ]
+  },
+  "preferences": {
+    "target_read_minutes": 4,
+    "max_read_minutes": 15,
+    "target_video_minutes": 6,
+    "max_video_minutes": 25,
+    "words_per_minute": 200
+  }
+}

@@ -1,0 +1,36 @@
+name: fetch feed
+
+on:
+  schedule:
+    - cron: "17 4 * * *"      # 06:17 Israel time in winter, 07:17 in summer
+  workflow_dispatch:           # run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve YouTube channels
+        run: python -m curio channels
+
+      - name: Fetch sources and publish the pool
+        run: python -m curio fetch --publish
+
+      - name: Report source health
+        run: python -m curio sources
+
+      - name: Commit the new pool
+        run: |
+          git config user.name  "curio-bot"
+          git config user.email "curio-bot@users.noreply.github.com"
+          git add -f docs/items.json data/channels.json
+          git diff --staged --quiet || git commit -m "feed: $(date -u +%Y-%m-%d)"
+          git push

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Curio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#07070b;--card:#14141d;--card2:#1b1b26;--line:#262633;--txt:#f2f2f7;--dim:#8e8ea0;--dim2:#5d5d70;--a1:#7c5cff;--a2:#19d3c5}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);overflow:hidden;display:flex;align-items:center;justify-content:center;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Heebo","Arial Hebrew",Arial,sans-serif}
+#app{position:relative;width:100%;max-width:430px;height:100vh;max-height:932px;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:520px) and (min-height:720px){body{background:#000}
+ #app{border-radius:38px;border:1px solid #23232e;box-shadow:0 40px 120px rgba(124,92,255,.14)}}
+#onb[hidden]{display:none}
+#onb{position:absolute;inset:0;z-index:60;background:radial-gradient(130% 80% at 80% 0%,#1a1030,#07070b 60%);padding:30px 22px;display:flex;flex-direction:column;overflow-y:auto}
+.logo{font-size:30px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:15px;line-height:1.6;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:linear-gradient(100deg,var(--a1),#5b43d6);border-color:transparent}
+.btn{margin-top:auto;background:linear-gradient(100deg,var(--a1),var(--a2));color:#07070b;font-weight:800;font-size:16px;border:0;border-radius:16px;padding:16px;width:100%;cursor:pointer}
+.btn:disabled{opacity:.3}
+.hint{color:var(--dim2);font-size:12px;text-align:center;margin-top:12px;padding-bottom:8px}
+header{padding:14px 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);z-index:20}
+header .t{font-size:19px;font-weight:800}
+header .sp{flex:1}
+.iconbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:15px;cursor:pointer}
+.topicbar{display:flex;gap:7px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.topicbar::-webkit-scrollbar{display:none}
+.tpill{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--dim);cursor:pointer;white-space:nowrap}
+.tpill.on{color:#07070b;background:var(--a2);border-color:transparent}
+.tpill.len{border-color:rgba(124,92,255,.5);color:#c4b5ff}
+.tpill.len.on{background:var(--a1);color:#fff}
+.badge.t{background:rgba(25,211,197,.12);border-color:rgba(25,211,197,.35);color:#9af0e6}
+main{flex:1;overflow:hidden;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.on{display:flex}
+#posts{flex:1;overflow-y:auto;padding:14px 14px 92px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:13px}
+.meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);margin-bottom:10px;flex-wrap:wrap}
+.badge{background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-weight:700;color:var(--txt);font-size:11px}
+.badge.k{background:rgba(124,92,255,.14);border-color:rgba(124,92,255,.4);color:#c4b5ff}
+.post h3{font-size:17px;line-height:1.42;font-weight:800;margin-bottom:9px}
+.post h3 a{color:inherit;text-decoration:none}
+.post p{color:#c9c9d6;font-size:14.5px;line-height:1.7}
+.src{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--a2);text-decoration:none;font-weight:600}
+.why{margin-top:12px;font-size:12px;color:var(--dim2);border-top:1px dashed var(--line);padding-top:10px;cursor:pointer}
+.why b{color:var(--a2);font-weight:600}
+.why pre{margin-top:6px;font-size:11px;color:var(--dim);white-space:pre-wrap;font-family:ui-monospace,monospace}
+.acts{display:flex;gap:8px;margin-top:12px}
+.act{flex:1;border:1px solid var(--line);background:var(--card2);color:var(--dim);border-radius:12px;padding:10px 6px;font-size:13px;font-weight:600;cursor:pointer}
+.act.on{color:#07070b;background:var(--a2);border-color:transparent}
+.act.no.on{background:#ff6b6b;color:#fff}
+#vids{flex:1;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+#vids::-webkit-scrollbar{display:none}
+.vid{height:100%;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:flex-end;background:#000;overflow:hidden}
+.vid .frame{position:absolute;inset:0;display:grid;place-items:center;background:#000}
+.vid .frame img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.vid iframe{width:100%;height:100%;border:0}
+.vid .play{position:absolute;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.92);color:#000;font-size:24px;display:grid;place-items:center;border:0;cursor:pointer}
+.vid .cap{position:relative;z-index:3;padding:0 16px 84px;background:linear-gradient(transparent,rgba(0,0,0,.85) 55%)}
+.vid .rt{display:inline-block;font-size:11px;font-weight:800;padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.16);margin-bottom:10px}
+.vid h2{font-size:19px;font-weight:800;line-height:1.35;margin-bottom:8px;text-shadow:0 2px 20px #000}
+.vid .ch{font-size:13px;color:#cfcfdd;margin-bottom:10px}
+.vid .acts{margin-bottom:6px}
+#saved,#me{flex:1;overflow-y:auto;padding:16px 16px 95px}
+.stat{display:flex;gap:10px;margin-bottom:16px}
+.sbox{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}
+.sbox b{display:block;font-size:24px;font-weight:800;background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sbox span{font-size:11.5px;color:var(--dim)}
+h4.sec{font-size:13px;color:var(--dim);font-weight:700;margin:18px 0 10px}
+.srow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px;font-size:14.5px;line-height:1.5}
+.srow a{color:var(--txt);text-decoration:none}
+.srow em{font-style:normal;font-size:11px;color:var(--dim2);display:block;margin-top:4px}
+.meter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px}
+.meter .top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:8px}
+.track{height:6px;background:var(--card2);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));border-radius:6px}
+.banner{background:rgba(255,159,69,.12);border:1px solid rgba(255,159,69,.45);color:#ffcf9b;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.6;margin-bottom:13px}
+.banner code{color:#fff;font-family:ui-monospace,monospace}
+.srow.bad{border-color:rgba(255,107,107,.5)}
+.srow .r{float:left;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.vtoggle{position:absolute;top:8px;right:14px;z-index:6;display:flex;gap:6px}
+.vtoggle button{border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.vtoggle button.on{background:var(--a2);color:#07070b;border-color:transparent}
+.empty{color:var(--dim2);font-size:14px;text-align:center;padding:48px 20px;line-height:1.8}
+.empty code{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--a2);font-family:ui-monospace,monospace;font-size:13px;margin-top:10px}
+nav{position:absolute;bottom:0;right:0;left:0;display:flex;background:rgba(10,10,15,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px 0 max(10px,env(safe-area-inset-bottom));z-index:30}
+nav button{flex:1;background:0;border:0;color:var(--dim2);font-size:10.5px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button span{font-size:20px}
+nav button.on{color:var(--txt)}
+.toast{position:absolute;bottom:92px;right:50%;transform:translate(50%,20px);background:#fff;color:#07070b;font-size:13px;font-weight:700;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:50;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(50%,0)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="onb" hidden>
+    <div class="logo">Curio</div>
+    <div class="sub">פיד שאת גוללת כדי להחכים.<br>בחרי 3 תחומים ומעלה.</div>
+    <div class="chips" id="onbChips"></div>
+    <button class="btn" id="onbGo" disabled>בחרי עוד 3</button>
+    <div class="hint">כל התוכן נשלף ממקורות אמיתיים. אין כאן תוכן מיוצר.</div>
+  </div>
+
+  <header><div class="t" id="hdTitle">הפיד</div><div class="sp"></div>
+    <button class="iconbtn" id="reload" title="בנה פיד מחדש">⟳</button></header>
+  <div class="topicbar" id="topicbar"></div>
+
+  <main>
+    <div class="view on" id="v-posts"><div id="posts"></div></div>
+    <div class="view" id="v-vids">
+      <div class="vtoggle"><button data-s="all" class="on">הכל</button><button data-s="short">שורטס</button></div>
+      <div id="vids"></div></div>
+    <div class="view" id="v-saved"><div id="saved"></div></div>
+    <div class="view" id="v-me"><div id="me"></div></div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <nav>
+    <button class="on" data-v="posts"><span>▤</span>פיד</button>
+    <button data-v="vids"><span>▶</span>וידאו</button>
+    <button data-v="saved"><span>✦</span>שמור</button>
+    <button data-v="me"><span>◉</span>הפרופיל</button>
+  </nav>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const LS = {
+  get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+const S = { pool:null, feed:[], filter:"all", view:"posts", shortsOnly:false, briefOnly:false,
+            interests:LS.get("curio.interests",{}), muted:new Set(LS.get("curio.muted",[])),
+            saved:LS.get("curio.saved",[]), liked:new Set(LS.get("curio.liked",[])) };
+
+const SIGNALS = { pick:6, save:3, like:2, complete:1, view:0, less:-4 };
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const clip = (s,n) => { s=String(s||"").trim(); return s.length>n ? s.slice(0,n).replace(/\s+\S*$/,"")+"…" : s; };
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._x); t._x=setTimeout(()=>t.classList.remove("on"),1500); }
+
+/* ---------- ranking, the same formula as rank.py, run here on the phone ---------- */
+function jaccard(a,b){ if(!a.size||!b.size) return 0; let n=0; for(const x of a) if(b.has(x)) n++; return n/(a.size+b.size-n); }
+/* read_minutes + length_fit, ported from rank.py so the phone ranks the same way */
+function readMinutes(it, wpm){
+  if(it.kind==="video"){
+    return it.duration_sec ? [Math.round(it.duration_sec/60*10)/10, true] : [8, false];
+  }
+  const full = it.full_words || 0;
+  if(full) return [Math.max(0.5, Math.round(full/wpm*10)/10), true];
+  if(it.kind==="paper") return [9, false];
+  const words = (it.body||"").split(/\s+/).filter(Boolean).length;
+  return [Math.max(0.5, Math.round(words*3/wpm*10)/10), false];
+}
+function lengthFit(mins, target, hardMax){
+  if(mins > hardMax) return 0;
+  return Math.round(Math.exp(-Math.abs(mins-target)/target)*1000)/1000;
+}
+function freshness(pub, halfLife=5){
+  const age = (Date.now() - Date.parse(pub)) / 864e5;
+  return Math.pow(0.5, Math.max(age,0)/halfLife);
+}
+function rankFeed(){
+  const p = S.pool; if(!p) return [];
+  const w = p.weights, lim = p.limits, pref = p.preferences || {};
+  const wpm = pref.words_per_minute || 200;
+  const vals = Object.values(S.interests).map(Math.abs);
+  const maxAff = Math.max(1, ...vals);
+  const scored = p.candidates
+    .filter(c => !S.muted.has(c.id))
+    .map(c => {
+      const aff = (S.interests[c.topic]||0) / maxAff;
+      const f = freshness(c.published);
+      const [mins, measured] = readMinutes(c, wpm);
+      const lf = c.kind==="video"
+        ? lengthFit(mins, pref.target_video_minutes ?? 6, pref.max_video_minutes ?? 25)
+        : lengthFit(mins, pref.target_read_minutes ?? 4, pref.max_read_minutes ?? 15);
+      const noise = Math.random() * w.noise;
+      return {...c, minutes:mins, minutes_measured:measured,
+              parts:{affinity:+aff.toFixed(3), quality:c.quality, freshness:+f.toFixed(3),
+                     length:lf, noise:+noise.toFixed(3)},
+              score: w.affinity*aff + w.quality*c.quality + w.freshness*f + (w.length||0)*lf + noise};
+    })
+    .sort((a,b)=>b.score-a.score);
+
+  const capTopic = Math.floor(lim.per_day * lim.max_share_per_topic);
+  const picked=[], tCount={}, sCount={};
+  for(const it of scored){
+    if(picked.length >= lim.per_day) break;
+    if(it.quality < lim.min_quality) continue;
+    if((tCount[it.topic]||0) >= capTopic) continue;
+    if((sCount[it.source_id]||0) >= lim.max_per_source) continue;
+    const t = new Set(it.tokens||[]);
+    const sim = picked.reduce((m,q)=>Math.max(m, jaccard(t, new Set(q.tokens||[]))), 0);
+    const final = it.score - w.similarity*sim;
+    if(final < 0) continue;
+    it.parts.similarity_penalty = +(w.similarity*sim).toFixed(3);
+    it.final_score = +final.toFixed(4);
+    it.topic_name = p.topics[it.topic]?.name || "אחר";
+    it.reason = reasonFor(it);
+    picked.push(it);
+    tCount[it.topic]=(tCount[it.topic]||0)+1;
+    sCount[it.source_id]=(sCount[it.source_id]||0)+1;
+  }
+  return picked.sort((a,b)=>b.final_score-a.final_score);
+}
+function reasonFor(it){
+  const name = S.pool.topics[it.topic]?.name || it.topic, aff = S.interests[it.topic]||0;
+  if(it.parts.noise > 0.1 && aff <= 1) return `הרחבה מחוץ לתחומים שבחרת — ${name}`;
+  if(aff >= 8) return `${name} הוא מהתחומים החזקים שלך`;
+  if(aff >= 4) return `סימנת עניין ב־${name}`;
+  return `ציון איכות גבוה (${it.quality}) בתחום ${name}`;
+}
+
+function signal(type, item){
+  const d = SIGNALS[type] ?? 0;
+  if(item?.topic && d) {
+    S.interests[item.topic] = Math.max(0, (S.interests[item.topic]||0) + d);
+    LS.set("curio.interests", S.interests);
+  }
+  if(type==="less" && item?.id){ S.muted.add(item.id); LS.set("curio.muted",[...S.muted]); }
+  const log = LS.get("curio.events",[]);
+  log.push({type, id:item?.id, topic:item?.topic, at:new Date().toISOString()});
+  LS.set("curio.events", log.slice(-800));
+}
+
+/* ---------------------------------- boot ---------------------------------- */
+async function boot(){
+  try{
+    const r = await fetch("items.json?cb="+Date.now(), {cache:"no-store"});
+    if(!r.ok) throw new Error(r.status);
+    S.pool = await r.json();
+  }catch(e){
+    $("#posts").innerHTML = `<div class="empty">לא נמצא <code>items.json</code>.<br>הריצי את ה-pipeline, או חכי להרצה הבאה.</div>`;
+    return;
+  }
+  if(!Object.values(S.interests).some(v=>v>0)) return showOnboarding();
+  refresh();
+}
+function refresh(){ S.feed = rankFeed(); renderAll(); }
+
+function showOnboarding(){
+  const o=$("#onb"); o.hidden=false;
+  const chosen=new Set();
+  $("#onbChips").innerHTML = Object.entries(S.pool.topics)
+    .map(([id,t])=>`<button class="chip" data-t="${id}">${esc(t.name)}</button>`).join("");
+  $("#onbChips").onclick = e => {
+    const b=e.target.closest(".chip"); if(!b) return;
+    const id=b.dataset.t;
+    chosen.has(id) ? (chosen.delete(id), b.classList.remove("on")) : (chosen.add(id), b.classList.add("on"));
+    $("#onbGo").disabled = chosen.size<3;
+    $("#onbGo").textContent = chosen.size<3 ? `בחרי עוד ${3-chosen.size}` : "בנה לי פיד";
+  };
+  $("#onbGo").onclick = () => {
+    for(const t of chosen) signal("pick",{topic:t});
+    o.hidden=true; refresh();
+  };
+}
+
+const items = () => S.feed;
+const BRIEF_MIN = 5;
+const postItems = () => items().filter(i=>i.kind!=="video" && (S.filter==="all"||i.topic===S.filter)
+                                       && (!S.briefOnly || (i.minutes ?? 99) <= BRIEF_MIN));
+const vidItems  = () => items().filter(i=>i.kind==="video" && (S.filter==="all"||i.topic===S.filter)
+                                       && (!S.shortsOnly || i.is_short===true));
+function renderAll(){ renderTopicbar(); renderPosts(); renderVids(); renderSaved(); renderMe(); }
+
+function renderTopicbar(){
+  const present = new Set(items().map(i=>i.topic));
+  const list = [["all",{name:"הכל"}], ...Object.entries(S.pool.topics).filter(([id])=>present.has(id))];
+  $("#topicbar").innerHTML =
+    `<button class="tpill len ${S.briefOnly?"on":""}" data-len="1">⏱ עד ${BRIEF_MIN} דק׳</button>` +
+    list.map(([id,t])=>
+      `<button class="tpill ${S.filter===id?"on":""}" data-f="${id}">${esc(t.name)}</button>`).join("");
+}
+$("#topicbar").onclick = e => {
+  const b=e.target.closest(".tpill"); if(!b) return;
+  if(b.dataset.len){ S.briefOnly=!S.briefOnly; renderTopicbar(); renderPosts(); return; }
+  S.filter=b.dataset.f; renderTopicbar();
+  S.view==="vids" ? renderVids() : renderPosts();
+};
+
+function ageHours(){ return S.pool?.built_at ? (Date.now()-Date.parse(S.pool.built_at))/36e5 : null; }
+function staleBanner(){
+  const h=ageHours(); if(h===null) return "";
+  const dead=(S.pool.sources||[]).filter(x=>!x.ok);
+  let out="";
+  if(h>36) out += `<div class="banner">התוכן נבנה לפני ${Math.round(h/24)} ימים — השליפה האוטומטית כנראה לא רצה.</div>`;
+  if(dead.length) out += `<div class="banner">${dead.length} מקורות לא החזירו כלום. פירוט בפרופיל.</div>`;
+  return out;
+}
+
+const KIND = {paper:"מחקר", article:"כתבה", video:"וידאו"};
+function renderPosts(){
+  const list=postItems();
+  if(!list.length){ $("#posts").innerHTML = staleBanner()+`<div class="empty">${S.briefOnly?`אין פריטים עד ${BRIEF_MIN} דקות כאן.<br>כבי את מסנן האורך למעלה.`:"אין פריטים בתחום הזה."}</div>`; return; }
+  $("#posts").innerHTML = staleBanner() + list.map(i=>`
+    <article class="post" data-id="${i.id}">
+      <div class="meta"><span class="badge">${esc(i.source)}</span><span class="badge k">${KIND[i.kind]||i.kind}</span>
+        <span class="badge t">${i.minutes}${i.minutes_measured?"":"~"} דק׳</span>
+        <span>${esc(i.topic_name)}</span><span>· ${esc(i.published)}</span></div>
+      <h3 dir="auto"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3>
+      <p dir="auto">${esc(clip(i.body,230))}</p>
+      <a class="src" href="${esc(i.url)}" target="_blank" rel="noopener">קראי במקור ↗</a>
+      <div class="why" data-why>למה הראו לי את זה? <b>${esc(i.reason)}</b></div>
+      <div class="acts">
+        <button class="act ${S.liked.has(i.id)?"on":""}" data-a="like">עוד כזה</button>
+        <button class="act ${S.saved.some(s=>s.id===i.id)?"on":""}" data-a="save">שמור</button>
+        <button class="act no" data-a="less">פחות כזה</button>
+      </div>
+    </article>`).join("") + `<div class="empty">זה כל הפיד של היום.<br>אין גלילה אין־סופית — זו החלטה.</div>`;
+}
+
+function act(a, item, btn){
+  if(a==="like"){ S.liked.add(item.id); LS.set("curio.liked",[...S.liked]); btn?.classList.add("on"); toast("נרשם"); }
+  if(a==="save"){ if(!S.saved.some(s=>s.id===item.id)){ S.saved.push({id:item.id,title:item.title,url:item.url,source:item.source}); LS.set("curio.saved",S.saved); btn?.classList.add("on"); toast("נשמר"); } }
+  signal(a,item);
+  if(a==="less"){ toast("יורד מהפיד"); refresh(); } else renderMe();
+}
+$("#posts").onclick = e => {
+  const art=e.target.closest(".post"); if(!art) return;
+  const item=items().find(i=>i.id===art.dataset.id); if(!item) return;
+  const why=e.target.closest("[data-why]");
+  if(why){ if(!why.querySelector("pre")) why.insertAdjacentHTML("beforeend",`<pre>${esc(JSON.stringify(item.parts,null,1))}\nscore ${item.final_score}</pre>`); return; }
+  const b=e.target.closest(".act"); if(b) act(b.dataset.a,item,b);
+};
+
+function renderVids(){
+  const list=vidItems();
+  if(!list.length){
+    $("#vids").innerHTML = `<section class="vid"><div class="cap"><div class="empty">${
+      S.shortsOnly ? "אין שורטס בפיד של היום." : "אין וידאו בפיד הזה."}</div></div></section>`;
+    return;
+  }
+  $("#vids").innerHTML = list.map(i=>`
+    <section class="vid" data-id="${i.id}">
+      <div class="frame">
+        <img src="https://i.ytimg.com/vi/${esc(i.video_id)}/hqdefault.jpg" alt="" loading="lazy">
+        <button class="play" data-a="play" aria-label="נגן">▶</button>
+      </div>
+      <div class="cap">
+        <span class="rt">${esc(i.topic_name)}${i.is_short===true?" · שורט":""}</span>
+        <h2 dir="auto">${esc(clip(i.title,90))}</h2>
+        <div class="ch" dir="auto">${esc(i.source)} · ${i.minutes}${i.minutes_measured?"":"~"} דק׳ · ${esc(i.published)}</div>
+        <div class="acts">
+          <button class="act ${S.liked.has(i.id)?"on":""}" data-a="like">עוד כזה</button>
+          <button class="act ${S.saved.some(s=>s.id===i.id)?"on":""}" data-a="save">שמור</button>
+          <button class="act no" data-a="less">פחות</button>
+        </div>
+      </div>
+    </section>`).join("");
+}
+$(".vtoggle").onclick = e => {
+  const b=e.target.closest("button"); if(!b) return;
+  S.shortsOnly = b.dataset.s==="short";
+  $$(".vtoggle button").forEach(x=>x.classList.toggle("on",x===b));
+  renderVids();
+};
+$("#vids").onclick = e => {
+  const sec=e.target.closest(".vid"); if(!sec) return;
+  const item=items().find(i=>i.id===sec.dataset.id); if(!item) return;
+  const b=e.target.closest("[data-a]"); if(!b) return;
+  if(b.dataset.a==="play"){
+    sec.querySelector(".frame").innerHTML =
+      `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.video_id)}?autoplay=1&rel=0&playsinline=1"
+        allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(item.title)}"></iframe>`;
+    signal("complete",item); return;
+  }
+  act(b.dataset.a,item,b);
+};
+
+function renderSaved(){
+  $("#saved").innerHTML = S.saved.length
+    ? `<h4 class="sec">שמור לקריאה (${S.saved.length})</h4>` + S.saved.map(s=>
+        `<div class="srow"><a dir="auto" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><em>${esc(s.source)}</em></div>`).join("")
+    : `<div class="empty">עוד לא שמרת כלום.</div>`;
+}
+
+function renderMe(){
+  const top=Object.entries(S.interests).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const max=Math.max(1,...top.map(x=>x[1]));
+  const h=ageHours(), src=S.pool.sources||[];
+  const built=S.pool.built_at ? new Date(S.pool.built_at).toLocaleString("he-IL") : "—";
+  const newest=items().map(i=>i.published).sort().slice(-1)[0];
+  $("#me").innerHTML = `
+    <div class="stat">
+      <div class="sbox"><b>${items().length}</b><span>בפיד היום</span></div>
+      <div class="sbox"><b>${S.pool.candidates.length}</b><span>במאגר</span></div>
+      <div class="sbox"><b>${S.muted.size}</b><span>הורדת</span></div>
+    </div>
+    <h4 class="sec">פרופיל העניין — נשמר רק במכשיר הזה</h4>
+    ${top.map(([t,v])=>`<div class="meter"><div class="top"><span>${esc(S.pool.topics[t]?.name||t)}</span><span style="color:var(--dim)">${v}</span></div><div class="track"><i style="width:${Math.round(v/max*100)}%"></i></div></div>`).join("")}
+    <h4 class="sec">טריות</h4>
+    <div class="srow">התוכן נבנה<em>${esc(built)}${h===null?"":" · לפני "+Math.round(h)+" שעות"}</em></div>
+    <div class="srow">הפריט החדש ביותר<em>${esc(newest||"—")}</em></div>
+    <h4 class="sec">מקורות (${src.filter(x=>x.ok).length}/${src.length})</h4>
+    ${src.slice().sort((a,b)=>a.ok-b.ok||b.count-a.count).map(r=>
+      `<div class="srow ${r.ok?"":"bad"}"><span class="r">${r.count}</span><span dir="auto">${esc(r.name)}</span>
+        <em>${r.ok?"אחרון: "+esc(r.newest||"—"):"נכשל — "+esc(r.error||"ריק")}</em></div>`).join("")}
+    <h4 class="sec">איפוס</h4>
+    <div class="srow" id="reset" style="cursor:pointer">למחוק את הפרופיל ולהתחיל מחדש<em>הכול נשמר מקומית בדפדפן הזה</em></div>`;
+  $("#reset").onclick = () => {
+    if(!confirm("למחוק פרופיל, שמורים והיסטוריה?")) return;
+    ["interests","muted","saved","liked","events"].forEach(k=>localStorage.removeItem("curio."+k));
+    location.reload();
+  };
+}
+
+$$("nav button").forEach(b=>b.onclick=()=>{
+  S.view=b.dataset.v;
+  $$("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  $$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+S.view));
+  $("#hdTitle").textContent={posts:"הפיד",vids:"וידאו",saved:"שמור",me:"הפרופיל"}[S.view];
+  $("#topicbar").style.display=(S.view==="posts"||S.view==="vids")?"flex":"none";
+});
+$("#reload").onclick = async () => {
+  try{
+    const r=await fetch("items.json?cb="+Date.now(),{cache:"no-store"});
+    if(r.ok){ S.pool=await r.json(); }
+    refresh(); toast("פיד חדש");
+  }catch(e){ refresh(); toast("אין רשת — מציג מהמטמון"); }
+};
+
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+boot();
+</script>
+</body>
+</html>
