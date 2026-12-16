@@ -292,8 +292,8 @@ function staleBanner(){
   const h=ageHours(); if(h===null) return "";
   const dead=(S.pool.sources||[]).filter(x=>!x.ok);
   let out="";
-  if(h>36) out += `<div class="banner">התוכן נבנה לפני ${Math.round(h/24)} ימים — השליפה האוטומטית כנראה לא רצה.</div>`;
-  if(dead.length) out += `<div class="banner">${dead.length} מקורות לא החזירו כלום. פירוט בפרופיל.</div>`;
+  if(h>36) out += `<div class="banner">התוכן נבנה לפני ${Math.round(h/24)===1?"יום":Math.round(h/24)+" ימים"} — השליפה האוטומטית כנראה לא רצה.</div>`;
+  if(dead.length) out += `<div class="banner">${dead.length===1?"מקור אחד לא החזיר":`${dead.length} מקורות לא החזירו`} כלום בשליפה האחרונה. פירוט בפרופיל.</div>`;
   return out;
 }
 

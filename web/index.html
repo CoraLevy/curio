@@ -211,8 +211,8 @@ function staleBanner(){
   if(h===null) return `<div class="banner">עוד לא רצה שליפה. הריצי <code>python -m curio fetch</code>.</div>`;
   const dead=(S.data.sources||[]).filter(x=>!x.ok);
   let out="";
-  if(h>24) out += `<div class="banner">הפיד נבנה לפני ${Math.round(h)} שעות — התוכן כאן לא מעודכן.<br>הריצי <code>python -m curio fetch</code>.</div>`;
-  if(dead.length) out += `<div class="banner">${dead.length} מקורות לא החזירו כלום בשליפה האחרונה. פירוט בטאב הפרופיל.</div>`;
+  if(h>24) out += `<div class="banner">הפיד נבנה לפני ${Math.round(h)===1?"שעה":Math.round(h)+" שעות"} — התוכן כאן לא מעודכן.<br>הריצי <code>python -m curio fetch</code>.</div>`;
+  if(dead.length) out += `<div class="banner">${dead.length===1?"מקור אחד לא החזיר":`${dead.length} מקורות לא החזירו`} כלום בשליפה האחרונה. פירוט בטאב הפרופיל.</div>`;
   return out;
 }
 
