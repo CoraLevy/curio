@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://www.youtube.com/@3blue1brown",
+    "id": "UC1_uAIS3r8Vu6JjXWvastJg",
+    "name": "3Blue1Brown",
+    "uploads_playlist": "UU1_uAIS3r8Vu6JjXWvastJg",
+    "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1_uAIS3r8Vu6JjXWvastJg"
+  },
+  {
+    "url": "https://www.youtube.com/@veritasium",
+    "id": "UC1UmujXTizWokDHojdEOdow",
+    "name": "Veritasium",
+    "uploads_playlist": "UU1UmujXTizWokDHojdEOdow",
+    "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1UmujXTizWokDHojdEOdow"
+  },
+  {
+    "url": "https://www.youtube.com/@TwoMinutePapers",
+    "id": "UCbfYPyITQ-7l4upoX8nvctg",
+    "name": "Two Minute Papers",
+    "uploads_playlist": "UUbfYPyITQ-7l4upoX8nvctg",
+    "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg"
+  },
+  {
+    "url": "https://www.youtube.com/@YannicKilcher",
+    "id": "UCHmD-oSpV0sNfAUnpYpj8KA",
+    "name": "Yannic Kilcher",
+    "uploads_playlist": "UUHmD-oSpV0sNfAUnpYpj8KA",
+    "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHmD-oSpV0sNfAUnpYpj8KA"
+  },
+  {
+    "url": "https://www.youtube.com/@Computerphile",
+    "id": "UCoxcjq-8xIDTYp3uz647V5A",
+    "name": "Computerphile",
+    "uploads_playlist": "UUoxcjq-8xIDTYp3uz647V5A",
+    "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoxcjq-8xIDTYp3uz647V5A"
+  },
+  {
+    "url": "https://www.youtube.com/@statquest",
+    "id": "UCtYLUTtgS3k1Fg4y5tAhLbw",
+    "name": "StatQuest with Josh Starmer",
+    "uploads_playlist": "UUtYLUTtgS3k1Fg4y5tAhLbw",
+    "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCtYLUTtgS3k1Fg4y5tAhLbw"
+  },
+  {
+    "url": "https://www.youtube.com/@MinutePhysics",
+    "id": "UCeiYXex_fwgYDonaTcSIk6w",
+    "name": "minutephysics",
+    "uploads_playlist": "UUeiYXex_fwgYDonaTcSIk6w",
+    "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeiYXex_fwgYDonaTcSIk6w"
+  },
+  {
+    "url": "https://www.youtube.com/@SciShow",
+    "id": "UCUdettijNYvLAm4AixZv4RA",
+    "name": "SciShow",
+    "uploads_playlist": "UUUdettijNYvLAm4AixZv4RA",
+    "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUdettijNYvLAm4AixZv4RA"
+  }
+]
